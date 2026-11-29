@@ -36,7 +36,8 @@ label.f{font-size:13px;color:var(--soft)}
 /* app */
 .top{background:var(--forest);color:var(--cream);border-bottom:2px solid var(--goldl)}
 .top .wrap{display:flex;align-items:center;gap:20px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-.brand{font-family:var(--serif);font-size:24px}
+.brand{display:flex;align-items:center}.brand img{height:24px;width:auto;display:block}
+.signin .hd .lg{height:22px;width:auto;display:block}
 .brand span{font-family:var(--sans);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#C9BF9E;margin-left:12px}
 .room{font-size:13px;color:#E8E0CC}
 .me{margin-left:auto;font-size:12px;color:#C9BF9E;display:flex;gap:14px;align-items:center}
@@ -100,7 +101,7 @@ select.t{appearance:auto}
 
 <section id="v-signin" hidden>
   <div class="signin">
-    <div class="hd"><p>Leap</p><h1>Investor Relations</h1></div>
+    <div class="hd"><img class="lg" src="https://leaphei.com/images/logo-gold.png" alt="Leap" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Leap',style:'font-family:Cormorant Garamond,Georgia,serif;font-size:24px'}))"><h1>Investor Relations</h1></div>
     <form id="f-email" novalidate>
       <label class="f" for="email">Email</label>
       <input class="t" id="email" type="email" autocomplete="username" required>
@@ -118,7 +119,7 @@ select.t{appearance:auto}
 
 <section id="v-app" hidden>
   <header class="top"><div class="wrap">
-    <div class="brand">Leap<span>Investor Relations</span></div>
+    <div class="brand"><img src="https://leaphei.com/images/logo-gold.png" alt="Leap" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Leap',style:'font-family:Cormorant Garamond,Georgia,serif;font-size:24px'}))"><span>Investor Relations</span></div>
     <div class="room" id="room-name"></div>
     <div class="me"><span id="me-name"></span><button type="button" id="b-out">Sign out</button></div>
   </div></header>
