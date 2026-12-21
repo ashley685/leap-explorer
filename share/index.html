@@ -150,7 +150,10 @@ section h2 small{display:block;font-family:var(--sans);font-weight:400;font-size
     var j=x[1]; if(!j.ok){dead(j.code);return;}
     domains=j.domains||[];
     $('appno').textContent=j.application_number;
-    $('title').textContent='Signed application package';
+    // heading per partner: Cornerstone gets signed packages; Unison reviews HomeOwner Agreement files
+    var hd={'cheifs.com':'Signed application package','unison.com':'HomeOwner Agreement documents'}, h='Application documents';
+    for(var i=0;i<domains.length;i++){ if(hd[domains[i]]){h=hd[domains[i]];break;} }
+    $('title').textContent=h;
     $('email').placeholder='name@'+(domains[0]||'company.com');
     $('email-lede').textContent='To protect the homeowners\u2019 information, we\u2019ll send a one-time code to your '+domains.map(function(d){return '@'+d}).join(' or ')+' email. Available until '+fmtDate(j.expires_at)+'.';
     show('email'); $('email').focus();
